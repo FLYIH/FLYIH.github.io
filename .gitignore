@@ -18,6 +18,13 @@ vendor
 
 # Local source code kept out of the site repo
 Compai/
+DiSR-ECG/
+Dungeon/
+Kahoot/
+Numerical_method/
+Operating-System/
+crawler/
+new-frontend/
 
 # Python bytecode
 __pycache__/

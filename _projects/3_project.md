@@ -61,7 +61,7 @@ importance: 3
   <div class="kh-meta">
     <div><span class="k">Course</span><span class="v">Network Programming (Final Project)</span></div>
     <div><span class="k">Team</span><span class="v">2 members</span></div>
-    <div><span class="k">Role</span><span class="v">Client &amp; GUI Developer</span></div>
+    <div><span class="k">Role</span><span class="v">Server, Protocol &amp; Client Developer</span></div>
   </div>
   <h2>Overview</h2>
   <p>
@@ -94,10 +94,10 @@ importance: 3
     <div class="kh-card">
       <h3><i class="fa-solid fa-server"></i> Server (C)</h3>
       <ul>
-        <li>Spawns a <code>pthread</code> per game room</li>
-        <li>Uses <code>select</code> to receive answers from all players concurrently</li>
-        <li>Locks a room with a mutex while a game is running so no one joins mid-game</li>
-        <li>Handles disconnects and resets the room when a game ends</li>
+        <li>Main thread accepts connections; each game room runs in its own <code>pthread</code></li>
+        <li>Guards each room's player slots with a mutex and marks a full room in-game so no one joins mid-round</li>
+        <li>Uses <code>select</code> with a 10-second deadline to collect answers from all players at once</li>
+        <li>Checks every send, drops only the disconnected player, ignores <code>SIGPIPE</code>, and resets the room when a game ends</li>
       </ul>
     </div>
     <div class="kh-card">
@@ -115,12 +115,12 @@ importance: 3
   <h2>My Role</h2>
   <div class="kh-grid">
     <div class="kh-card">
-      <h3><i class="fa-solid fa-gamepad"></i> Game Design</h3>
-      <p>Co-designed the game flow and the client–server message protocol.</p>
+      <h3><i class="fa-solid fa-server"></i> Server &amp; Protocol</h3>
+      <p>Co-designed the game flow, the client–server message protocol, and the multithreaded server with my teammate, including the room threads, timed answer collection, disconnect handling, and question-bank uploads.</p>
     </div>
     <div class="kh-card">
       <h3><i class="fa-solid fa-code"></i> Client &amp; GUI</h3>
-      <p>Wrote the entire client and drew every screen in SFML: the main menu, waiting room, quiz with countdown bar, result, and scoreboard.</p>
+      <p>Wrote the client and drew every screen in SFML: the main menu, waiting room, quiz with countdown bar, result, and scoreboard.</p>
     </div>
   </div>
   <h2>Challenges &amp; Solutions</h2>
@@ -130,14 +130,16 @@ importance: 3
   </div>
   <div class="kh-challenge">
     <div class="q">Missed messages when the server sends too fast</div>
-    <div class="a">Added short 100–200 ms gaps between notifications and other messages so the client has time to read each one.</div>
+    <div class="a">We first added short delays and sent key notifications twice. Tracing it further showed the real cause: the buffered line reader pulled several messages into user space, while <code>select</code> only watches the kernel buffer, so the second message went unnoticed. TCP is a byte stream, so the protocol needs explicit message framing rather than timing gaps.</div>
   </div>
   <div class="kh-challenge">
     <div class="q">Byte-order mismatch between Linux and macOS</div>
-    <div class="a">Used <code>htobe64</code> / <code>be64toh</code> with conditional compilation so file sizes are transferred consistently on both platforms.</div>
+    <div class="a">Sent file sizes as 64-bit big-endian integers, using <code>htobe64</code> / <code>be64toh</code> with conditional compilation, and had the server reply with explicit success or failure once every byte arrived.</div>
   </div>
   <h2>Future Work</h2>
   <ul class="kh-future">
+    <li>Length-prefixed message framing with a per-connection receive buffer</li>
+    <li>Server-side answer timestamps, and sending the correct answer only after the round closes</li>
     <li>More rooms and players per room</li>
     <li>Joining a specific room with a room code</li>
     <li>Choosing a question bank by topic or difficulty</li>

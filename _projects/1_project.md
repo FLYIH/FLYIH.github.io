@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Course Review Platform
-description: A course and advisor review platform for NYCU students.
+description: A course and professor review platform for NYCU students.
 img: assets/img/projects/course-review.png
 importance: 1
 ---
@@ -60,7 +60,7 @@ importance: 1
   </div>
   <h2>Overview</h2>
   <p>
-    <strong>NCTU+</strong> is a course and advisor review platform for NYCU students. Users publish structured reviews covering course content,
+    <strong>NCTU+</strong> is a course and professor review platform for NYCU students. Users publish structured reviews covering course content,
     workload, grading, and final grade, then search them by course, instructor, or tag before enrolling.
     The system is a React.js frontend backed by a Go API and MySQL, deployed with Docker.
   </p>
@@ -75,8 +75,8 @@ importance: 1
       <p>Structured reviews with department, instructor, workload and grading ratings, and final grade.</p>
     </div>
     <div class="cr-feature">
-      <h3>Advisor reviews</h3>
-      <p>A separate section for experiences with thesis and project advisors.</p>
+      <h3>Professor reviews</h3>
+      <p>Reviews of professors as thesis supervisors, with a star rating and a template covering research area, advising style, thesis topics, graduation requirements, and career outcomes. Browse by college and department, or search by professor name.</p>
     </div>
     <div class="cr-feature">
       <h3>Keyword search</h3>
@@ -102,10 +102,14 @@ importance: 1
       <p>Redesigned how courses are displayed and added search by instructor and course tags.</p>
     </div>
     <div class="cr-feature">
+      <h3><i class="fa-solid fa-chalkboard-user"></i> Professor Review Feature</h3>
+      <p>Built the professor review section end to end on the frontend: college → department → professor selection, star ratings, adding missing professors, saving drafts, editing past reviews, and filtering by college, department, or name.</p>
+    </div>
+    <div class="cr-feature">
       <h3><i class="fa-solid fa-server"></i> Server Operations</h3>
       <p>Sole maintainer of the production server: resolved outages and managed database backups for the Dockerized deployment.</p>
     </div>
-    <div class="cr-feature" style="grid-column: 1 / -1">
+    <div class="cr-feature">
       <h3><i class="fa-solid fa-people-group"></i> Team Lead</h3>
       <p>Started as an engineer and later took over leading the four-person team.</p>
     </div>

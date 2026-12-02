@@ -220,6 +220,13 @@ kramdown:
 include: ["_pages"]
 exclude:
   - Compai/
+  - DiSR-ECG/
+  - Dungeon/
+  - Kahoot/
+  - Numerical_method/
+  - Operating-System/
+  - crawler/
+  - new-frontend/
   - _config.local.yml
   - Gemfile
   - Gemfile.lock
